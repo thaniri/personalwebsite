@@ -16,6 +16,7 @@
           packages = [
             pkgs.awscli2
             pkgs.hugo
+            pkgs.shellcheck
           ];
         };
       });
