@@ -37,3 +37,34 @@
     transform: none;
   }
 }
+
+/* Link to itself on each heading of a blog post (layouts/_markup/render-heading.html). */
+.entry-content .heading-anchor {
+  margin-left: 0.35em;
+  border-bottom: 0;
+  color: #757575;
+  font-weight: 400;
+}
+
+.entry-content .heading-anchor::before {
+  content: "#";
+}
+
+.entry-content .heading-anchor:hover,
+.entry-content .heading-anchor:focus {
+  color: #212121;
+}
+
+/* With a mouse, only show it for the heading being pointed at. Touch screens
+   have no hover, so there it is always visible. */
+@media (hover: hover) {
+  .entry-content .heading-anchor {
+    opacity: 0;
+    transition: opacity 0.1s ease-in-out;
+  }
+
+  :is(h1, h2, h3, h4, h5, h6):hover > .heading-anchor,
+  .entry-content .heading-anchor:focus {
+    opacity: 1;
+  }
+}
