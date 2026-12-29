@@ -1,0 +1,12 @@
+{{- /* Overrides the theme's shortcode to number each diagram. .Ordinal counts every
+       shortcode in the post, so this assumes that a post with diagrams uses no others. */ -}}
+{{- if eq .Page.Params.mermaid true -}}
+
+<figure class="diagram">
+  <div class="mermaid">
+    {{ safeHTML .Inner }}
+  </div>
+  <figcaption>Figure {{ add .Ordinal 1 }}</figcaption>
+</figure>
+
+{{- end -}}
