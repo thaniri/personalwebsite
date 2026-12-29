@@ -1,0 +1,17 @@
+{{- /*
+  Overrides the theme's table of contents, which has to be turned on per page.
+  Blog posts with headings always get one, unless their front matter has
+  `toc: false`. Other pages still need `toc: true`.
+
+  static/css/custom.css keeps it on screen while scrolling, and
+  static/js/custom.js highlights the section being read.
+*/ -}}
+{{- $wanted := or (eq .Params.toc true) (and (eq .Type "blog") (ne .Params.toc false)) -}}
+{{- if and $wanted .Fragments.Headings -}}
+<div class='entry-toc'>
+  <details>
+    <summary class='title'>{{ i18n "tableOfContents" }}</summary>
+    {{ .TableOfContents }}
+  </details>
+</div>
+{{- end -}}

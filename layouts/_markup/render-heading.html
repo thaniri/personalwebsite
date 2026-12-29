@@ -1,0 +1,13 @@
+{{- /*
+  Add a link to itself on every heading in a blog post. The "#" is drawn by
+  static/css/custom.css rather than written here, to keep it out of the RSS feed
+  and copied text. The link includes the post's path because headings also show
+  up in summaries outside of the post.
+*/ -}}
+<h{{ .Level }} id="{{ .Anchor }}"
+  {{- with .Attributes.class }} class="{{ . }}"{{ end -}}
+>{{ .Text }}
+  {{- if eq .Page.Type "blog" -}}
+    <a class="heading-anchor" href="{{ .Page.RelPermalink }}#{{ .Anchor }}" aria-label="Link to this section"></a>
+  {{- end -}}
+</h{{ .Level }}>
