@@ -1,5 +1,9 @@
 {{- /* Overrides the theme's shortcode to number each diagram. .Ordinal counts every
-       shortcode in the post, so this assumes that a post with diagrams uses no others. */ -}}
+       shortcode in the post, so this assumes that a post with diagrams uses no others.
+
+       Keep <figure class="diagram"> here, and use it for any new kind of diagram:
+       layouts/partials/entry/meta/reading-time.html looks for it to leave diagrams out
+       of the reading time. hack/wordcount.sh doesn't, so blank new kinds there too. */ -}}
 {{- if eq .Page.Params.mermaid true -}}
 
 <figure class="diagram">

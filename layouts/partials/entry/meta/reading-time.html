@@ -1,0 +1,14 @@
+{{- /*
+  Overrides the theme's reading time to leave out diagrams, which Hugo's
+  .ReadingTime counts as words. This removes the figures written by
+  layouts/shortcodes/mermaid.html, then does the same sum as Hugo: 212 words
+  a minute, rounded up. hack/wordcount.sh prints the same number for a post.
+*/ -}}
+{{ if .Site.Params.settings.showReadingTime }}
+{{- $prose := replaceRE `(?s)<figure class="diagram">.*?</figure>` " " .Content -}}
+{{- $minutes := div ($prose | countwords) 212.0 | math.Ceil | int }}
+<span class='reading-time'>
+  {{- partial "svg/icon" "clock" -}}
+  {{ i18n "readingTime" $minutes }}
+</span>
+{{ end }}
