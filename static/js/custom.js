@@ -1,3 +1,45 @@
+// Dark mode button (layouts/partials/nav/menus/main.html). The theme itself is
+// set early, by layouts/partials/head/extra.html.
+(() => {
+  const button = document.getElementById('theme-toggler')
+  if (!button) return
+
+  const root = document.documentElement
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)')
+  const deviceTheme = () => (prefersDark.matches ? 'dark' : 'light')
+
+  const setTheme = theme => {
+    root.dataset.theme = theme
+    button.setAttribute('aria-pressed', theme === 'dark')
+  }
+
+  // Storage can be blocked. The button then only works for the current page.
+  const savedTheme = () => {
+    try {
+      return localStorage.getItem('theme')
+    } catch {
+      return null
+    }
+  }
+
+  setTheme(root.dataset.theme)
+
+  button.addEventListener('click', () => {
+    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+    setTheme(theme)
+    try {
+      // Only remember a choice that differs from the device, so that going back
+      // to the device's theme also goes back to following it.
+      if (theme === deviceTheme()) localStorage.removeItem('theme')
+      else localStorage.setItem('theme', theme)
+    } catch {}
+  })
+
+  prefersDark.addEventListener('change', () => {
+    if (!savedTheme()) setTheme(deviceTheme())
+  })
+})(); // needed, or the next ( would call this
+
 // Table of contents of a blog post (layouts/partials/entry/toc.html): open it
 // when it has its own column, and highlight the section being read.
 (() => {

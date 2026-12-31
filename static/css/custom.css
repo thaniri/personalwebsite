@@ -1,3 +1,140 @@
+/* Colors, as light-dark(light, dark). The light ones are those of the theme.
+   Follows the device, unless data-theme is set (layouts/partials/head/extra.html). */
+:root {
+  color-scheme: light dark;
+  --color-background: light-dark(#ffffff, #181a1b);
+  --color-text: light-dark(#37474f, #c9d1d5);
+  --color-heading: light-dark(#263238, #eceff1);
+  --color-strong: light-dark(#212121, #f5f5f5);
+  --color-menu: light-dark(#455a64, #b0bec5);
+  --color-toc: light-dark(#546e7a, #a3b4bc);
+  --color-muted: light-dark(#757575, #9e9e9e);
+  --color-border: light-dark(#bdbdbd, #4a5054);
+  --color-code-background: light-dark(#eeeeee, #2a2d2f);
+  --color-code-border: light-dark(#dcdcdc, #3c4145);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* The theme's own rules, with the colors above. */
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.title, h1, h2, h3, h4, h5, h6 {
+  color: var(--color-heading);
+}
+
+a {
+  color: var(--color-strong);
+}
+
+a:hover,
+a:focus,
+a:active {
+  color: var(--color-text);
+}
+
+code, kbd, pre, samp, var {
+  background: var(--color-code-background);
+  border-color: var(--color-code-border);
+  color: var(--color-strong);
+}
+
+pre :is(code, kbd, samp, var) {
+  background: none;
+  color: inherit;
+}
+
+blockquote, table, td, th {
+  border-color: var(--color-border);
+}
+
+hr {
+  background-color: var(--color-border);
+}
+
+.sep-after::after,
+.sep-before::before,
+.entry-content a {
+  border-bottom-color: var(--color-border);
+}
+
+.header .sep-after::after,
+.footer .sep-before::before,
+.sidebar .widget-about.sep-after::after,
+.entry-content a:hover,
+.entry-content a:focus {
+  border-bottom-color: var(--color-accent);
+}
+
+.menu a,
+.sidebar-toggler span,
+.sub-menu-toggler,
+.widget-social_menu a {
+  color: var(--color-menu);
+}
+
+.menu a:hover,
+.menu a:focus,
+.sidebar-toggler span:hover,
+.sidebar-toggler span:focus,
+.sub-menu-toggler:hover,
+.sub-menu-toggler:focus,
+.widget-social_menu a:hover,
+.widget-social_menu a:focus {
+  color: var(--color-heading);
+}
+
+.sidebar,
+.sidebar.toggled .sidebar-overlay::after {
+  background: var(--color-background);
+}
+
+/* The logo is black on a transparent background. */
+[data-theme="dark"] .widget-about img {
+  filter: invert(1);
+}
+
+/* Dark mode button (layouts/partials/nav/menus/main.html). Shows the theme it
+   switches to. Without JavaScript there is no data-theme, and no button. */
+.theme-toggler {
+  display: none;
+  margin-left: auto;
+  padding: 0.25em;
+  border: 0;
+  font-size: 1.25em;
+  line-height: 1;
+}
+
+[data-theme] .theme-toggler {
+  display: block;
+}
+
+.theme-toggler,
+.theme-toggler:active {
+  background: none;
+  color: var(--color-menu);
+}
+
+.theme-toggler:hover,
+.theme-toggler:focus {
+  background: none;
+  color: var(--color-heading);
+}
+
+[data-theme="light"] .to-light,
+[data-theme="dark"] .to-dark {
+  display: none;
+}
+
 /* Linked project thumbnail on /projects: soft layered shadow, lifts on hover. */
 .project-thumb {
   display: block;
@@ -42,7 +179,7 @@
 .entry-content .heading-anchor {
   margin-left: 0.35em;
   border-bottom: 0;
-  color: #757575;
+  color: var(--color-muted);
   font-weight: 400;
 }
 
@@ -52,7 +189,7 @@
 
 .entry-content .heading-anchor:hover,
 .entry-content .heading-anchor:focus {
-  color: #212121;
+  color: var(--color-strong);
 }
 
 /* With a mouse, only show it for the heading being pointed at. Touch screens
@@ -91,13 +228,13 @@
   max-width: 740px;
   margin-bottom: 1.5em;
   padding: 0 20px;
-  background: #ffffff;
+  background: var(--color-background);
 }
 
 .entry-toc summary {
   margin: 0;
   padding: 0.75em 0;
-  border-bottom: 1px solid #bdbdbd;
+  border-bottom: 1px solid var(--color-border);
   font-size: 0.875em;
 }
 
@@ -121,7 +258,7 @@
   padding: 1em 20px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: #ffffff;
+  background: var(--color-background);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
   font-size: 0.875em;
   line-height: 1.35;
@@ -140,17 +277,17 @@
   display: block;
   padding: 0.25em 0 0.25em 0.6em;
   border-left: 3px solid transparent;
-  color: #546e7a;
+  color: var(--color-toc);
 }
 
 .entry-toc nav a:hover,
 .entry-toc nav a:focus {
-  color: #212121;
+  color: var(--color-strong);
 }
 
 .entry-toc nav a[aria-current] {
   border-left-color: var(--color-accent);
-  color: #212121;
+  color: var(--color-strong);
   font-weight: 700;
 }
 
@@ -211,6 +348,18 @@
   text-align: center;
 }
 
+/* Mermaid draws for a light page, so keep one behind the diagram in dark mode. */
+.diagram .mermaid {
+  color-scheme: light;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+[data-theme="dark"] .diagram .mermaid {
+  padding: 1em;
+  border-radius: 8px;
+}
+
 /* Mermaid sets a max-width on the drawing, which leaves it on the left. */
 .diagram svg {
   display: block;
@@ -219,7 +368,7 @@
 
 .diagram figcaption {
   margin-top: 0.75em;
-  color: #757575;
+  color: var(--color-muted);
   font-size: 0.875em;
   text-align: center;
 }
